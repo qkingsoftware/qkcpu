@@ -140,7 +140,7 @@ module full_cpu_diag_tb;
     integer pwm_cnts [0:7];
 
     initial begin
-        $dumpfile("full_diag.fst");
+        $dumpfile("simulation.vcd");
         $dumpvars(0, full_cpu_diag_tb);
         
         $display("\nPart 1");
