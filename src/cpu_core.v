@@ -49,6 +49,7 @@ module cpu_core (
 
     wire [7:0] reg_data_a;
     wire [7:0] reg_data_b;
+    wire reg_data_a_is_zero;
     reg  [7:0] reg_write_data;
 
     wire [7:0] alu_result;
@@ -97,7 +98,7 @@ module cpu_core (
         .rst_n             (rst_n),
         .run_enable        (run_enable),
         .opcode            (opcode),
-        .is_zero           (reg_data_a == 8'd0),
+        .is_zero           (reg_data_a_is_zero),
         .io_direction      (io_direction),
         .branch_cond       (branch_cond),
         .sys_cmd           (sys_cmd),
@@ -136,6 +137,7 @@ module cpu_core (
         .read_select_b   (src_b),
         .read_data_a     (reg_data_a),
         .read_data_b     (reg_data_b),
+        .read_is_zero_a  (reg_data_a_is_zero),
         .register_values (register_values)
     );
 

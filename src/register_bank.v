@@ -10,6 +10,7 @@ module register_bank (
     input wire [1:0] read_select_b,
     output wire [7:0] read_data_a,
     output wire [7:0] read_data_b,
+    output wire read_is_zero_a,
     output wire [31:0] register_values
 );
     // QKing here!
@@ -19,8 +20,10 @@ module register_bank (
     reg [7:0] regB;
     reg [7:0] regR;
     reg [7:0] regTMP;
+    reg [3:0] register_is_zero;
 
     assign register_values = {regTMP, regR, regB, regA};
+    assign read_is_zero_a = register_is_zero[read_select_a];
 
     assign read_data_a = (read_select_a == 2'b00) ? regA :
                          (read_select_a == 2'b01) ? regB :
@@ -36,12 +39,25 @@ module register_bank (
             regB   <= 8'b0;
             regR   <= 8'b0;
             regTMP <= 8'b0;
+            register_is_zero <= 4'b1111;
         end else if (write_enable) begin
             case (write_select)
-                2'b00: regA   <= write_data;
-                2'b01: regB   <= write_data;
-                2'b10: regR   <= write_data;
-                2'b11: regTMP <= write_data;
+                2'b00: begin
+                    regA <= write_data;
+                    register_is_zero[0] <= (write_data == 8'd0);
+                end
+                2'b01: begin
+                    regB <= write_data;
+                    register_is_zero[1] <= (write_data == 8'd0);
+                end
+                2'b10: begin
+                    regR <= write_data;
+                    register_is_zero[2] <= (write_data == 8'd0);
+                end
+                2'b11: begin
+                    regTMP <= write_data;
+                    register_is_zero[3] <= (write_data == 8'd0);
+                end
             endcase
         end
     end
