@@ -7,7 +7,7 @@
 
 A Tiny Tapeout GF180MCU **Verilog** template demonstrating integration of the
 official Google/GlobalFoundries SRAM macros. The default design instantiates a
-physical 64×8 SRAM
+physical 64×8 SRAM.
 
 ## Features
 
