@@ -8,7 +8,7 @@ The FPGA workflow uses an inferred 64x8 memory because the GF180 hard macro cann
 
 ## How to test
 
-The Cocotb testbench checks the sample design through its Tiny Tapeout pins and independently tests the official 64x8, 128x8, 256x8 and 512x8 vendor simulation models. Icarus Verilog runs with specify timing checks enabled. The model tests use a 100 ns clock period to satisfy the timing checks included in the vendor Verilog model; the ASIC timing constraint remains 20 ns and is evaluated using the vendor Liberty files.
+The Cocotb testbench checks the sample design through its Tiny Tapeout pins and independently tests the official 64x8, 128x8, 256x8 and 512x8 vendor simulation models. Icarus Verilog runs with specify timing checks enabled. The model tests use a 100 ns clock period to satisfy the timing checks included in the vendor Verilog model; the ASIC timing constraint is 66.667 ns (15 MHz) and is evaluated using the vendor Liberty files.
 
 ## External hardware
 

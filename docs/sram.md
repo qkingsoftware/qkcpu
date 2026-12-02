@@ -92,7 +92,7 @@ checking. They use a 100 ns clock period, but this does not constitute timing
 signoff and does not test setup/hold violations.
 
 The physical implementation uses the vendor 3.3 V Liberty files and the
-project's 20 ns clock constraint (50 MHz). LibreLane STA runs across the
+project's 66.667 ns clock constraint (15 MHz). LibreLane STA runs across the
 configured process, voltage and temperature corners. Review the STA reports;
 the functional RTL test is not a substitute for timing analysis.
 
